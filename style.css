@@ -182,3 +182,26 @@ nav a {
     font-size: 13px;
     color: #D6C7B5;
 }
+
+/* Tablet layout */
+@media (max-width: 900px) {
+    .product-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Mobile layout */
+@media (max-width: 600px) {
+    .product-list {
+        grid-template-columns: 1fr;
+    }
+
+    .products-section {
+        padding:30px 15px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+}
