@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ObyShop | Vardagens favoriter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <!--header section-->
+    <header>
+
+    <!--Website logo-->
+    <div class="logo">
+        <h1>OBYSHOP</h1>
+    </div>
+
+    <!--NAvigation menu-->
+     <nav>
+        <a href="#">Hem</a>
+        <a href="#products">Handla</a>
+        <a href="#cart"> Min varukorg</a>
+     </nav>
+    </header>
+
+    <!--Hero section-->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Vardagens favoriter, samlade på ett ställe</h2>
+            <p>Upptäck produkter som gör din vardag enklare.</p>
+            <a href="#products" class="shop-button">Handla nu</a>
+        </div>
+    </section>
+    <!--Products section: displays products from the API-->
+    <section id="products" class="products-section">
+
+    <!--Section heading-->
+        <h2>Vår kollektion</h2>
+
+    <!--Filter and sorting options-->
+        <div class="filter-container">
+
+    <!--Filter products by category-->
+    <select id="categoryFilter">
+                <option value="all">Alla kategorier</option>
+    </select>
+
+    <!--Sort products by price or name-->
+     <select id="sortProducts">
+                <option value="">Sortera produkter</option>
+                <option value="price-low">Pris: Lägst till högst</option>
+                <option value="price-high">Pris: Högst till lägst</option>: Hig</option>
+                <option value="title-az">Namn: A till Ö</option>
+                <option value="title-za">Namn: Ö till A</option>
+    </select>
+        </div>   
+
+    <!--Display products from API-->
+        <div id="productList" class="product-list"></div>
+
+    </section>
+
+    <!--Shopping cart section-->
+    <section id="cart" class="cart-section">
+
+    <!--Cart heading-->
+        <h2>Din varukorg</h2>
+
+    <!--Products added to the cart will appear here-->
+        <div id="cartItems" class="cart-items">
+            <p>Din varukorg är tom</p>
+        </div>
+
+    <!--Display the total price-->
+        <div class="cart-total">
+            <h3>Totalt: <span id="cartTotal">0 kr</span></h3>
+        </div>
+
+    <!--Checkout button-->
+        <button id="checkoutButton">Slutför köp</button>
+    </section>
+ 
+   
+    <!-- Footer section-->
+    <footer class="footer">
+
+    <!--Company information-->
+        <div class="footer-content">
+            <h2>OBYSHOP</h2>
+            <p>Vardagens favoriter, samlade på ett ställe.</p>
+        </div>
+
+    <!--Copyright information-->
+        <p class="copyright">
+          &copy; 2026 Obyshop. Alla rättigheter förbehållna,
+        </p>
+
+    
+    </footer>
+  
+</body>
+</html>
