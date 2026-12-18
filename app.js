@@ -27,7 +27,7 @@ const getProducts = async () => {
           <img src="${product.thumbnail}" alt="${product.title}">
             <h3>${product.title}</h3>
             <p>${product.category}</p>
-            <p>${product.price} kr</p>
+            <p class="price">${product.price} kr</p>
         <button class ="add-to-cart" data-id="${product.id}">
             Lägg i varukorg
            </button>
@@ -68,27 +68,59 @@ const getProducts = async () => {
 getProducts();
 
 //Display products in the shopping cart
- const renderCart = () => {
+const renderCart = () => {
     const cartItems = document.querySelector("#cartItems");
-    cartItems.innerHTML="";
+    const cartTotal = document.querySelector("#cartTotal");
+    cartItems.innerHTML = "";
+
     if (cart.length === 0) {
         cartItems.innerHTML = "<p>Din varukorg är tom</p>";
+        cartTotal.textContent = "0.00 kr";
         return;
-    }else {
-    cart.forEach((product) =>{
+    }
+
+    cart.forEach((product) => {
         cartItems.innerHTML += `
           <div class="cart-item">
-            <h3>${product.title}</h3>
-            <p>${product.price} kr </p>
-            <p>Antal: ${product.quantity}</p>
+            <div class="cart-item-info">
+              <h3>${product.title}</h3>
+              <p class="cart-price">${product.price.toFixed(2)} kr</p>
+              <div class="quantity-controls">
+                <button class="decrease-quantity" data-id="${product.id}">−</button>
+                <span>Antal: ${product.quantity}</span>
+                <button class="increase-quantity" data-id="${product.id}">+</button>
+              </div>
+            </div>
           </div>`;
-      });
-    };
-// Calculate the total price of all products in the cart
-     const total = cart.reduce((sum, product) => {
+    });
+
+    // Calculate the total price of all products in the cart
+    const total = cart.reduce((sum, product) => {
         return sum + product.price * product.quantity;
-     }, 0);
-     const cartTotal = document.querySelector("#cartTotal");
-       cartTotal.textContent =`${total.toFixed(2)} kr`;
-     
+    }, 0);
+    cartTotal.textContent = `${total.toFixed(2)} kr`;
 };
+
+// Handle quantity button clicks (outside renderCart, runs only once)
+document.querySelector("#cartItems").addEventListener("click", (event) => {
+    const productId = Number(event.target.dataset.id);
+
+    if (event.target.classList.contains("increase-quantity")) {
+        const product = cart.find((item) => item.id === productId);
+        if (product) {
+            product.quantity++;
+        }
+    }
+
+    if (event.target.classList.contains("decrease-quantity")) {
+        const product = cart.find((item) => item.id === productId);
+        if (product) {
+            product.quantity--;
+            if (product.quantity === 0) {
+                cart = cart.filter((item) => item.id !== productId);
+            }
+        }
+    }
+
+    renderCart();
+});
