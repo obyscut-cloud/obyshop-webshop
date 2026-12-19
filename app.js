@@ -14,25 +14,9 @@ const getProducts = async () => {
     }
     const data = await response.json();
     products = data.products;
-    const productList = document.querySelector("#productList");
-//Clear the product container
-    productList.innerHTML ="";
-
-// Loop through all products from the API
-    data.products.forEach((product) => {
-
-// Create  a product card for each product       
-       productList.innerHTML += `
-        <div class="product-card">
-          <img src="${product.thumbnail}" alt="${product.title}">
-            <h3>${product.title}</h3>
-            <p>${product.category}</p>
-            <p class="price">${product.price} kr</p>
-        <button class ="add-to-cart" data-id="${product.id}">
-            Lägg i varukorg
-           </button>
-        </div>`;
-  });
+    getCategories();
+    renderProducts(products);
+  
 
 //Select all add-to- cart button
   const addToCartButtons = document.querySelectorAll(".add-to-cart");
@@ -67,6 +51,57 @@ const getProducts = async () => {
 };
 getProducts();
 
+// Get product categories
+const getCategories = () => {
+    const categories = products.map((product) => product.category);
+    const uniqueCategories = [...new Set(categories)];
+    console.log(uniqueCategories);
+
+    const categoryFilter = document.querySelector("#categoryFilter");
+    categoryFilter.innerHTML =`<option value="all">Alla kategorier</option>`;
+
+    uniqueCategories.forEach((category) => {
+        categoryFilter.innerHTML +=`<option value="${category}">${category}</option>`;
+    });
+};
+
+//Display products on the page
+const renderProducts = (productsToRender) => {
+    const productList = document.querySelector("#productList");
+    productList.innerHTML = "";
+
+    productsToRender.forEach((product) => {
+        productList.innerHTML += `
+          <div class="product-card">
+            <img src="${product.thumbnail}" alt="${product.title}">
+            <h3>${product.title}</h3>
+            <p>${product.category}</p>
+            <p class="price">${product.price}kr</p>
+            <button class="add-to-cart" data-id="${product.id}">
+              lägg i varukorg
+              </button>
+            </div>
+            `;
+    });
+}
+
+//Filter products by category
+const filterProducts = () => {
+    const categoryFilter = document.querySelector("#categoryFilter");
+    const selectedCategory = categoryFilter.value;
+
+    let filteredProducts = products;
+
+    if (selectedCategory !== "all") {
+        filteredProducts = products.filter((product) => {
+            return product.category === selectedCategory;
+        });
+    }
+
+    renderProducts(filteredProducts);
+
+};
+
 //Display products in the shopping cart
 const renderCart = () => {
     const cartItems = document.querySelector("#cartItems");
@@ -94,6 +129,7 @@ const renderCart = () => {
           </div>`;
     });
 
+    
     // Calculate the total price of all products in the cart
     const total = cart.reduce((sum, product) => {
         return sum + product.price * product.quantity;
@@ -102,7 +138,8 @@ const renderCart = () => {
 };
 
 // Handle quantity button clicks (outside renderCart, runs only once)
-document.querySelector("#cartItems").addEventListener("click", (event) => {
+    const cartItems=document.querySelector("#cartItems")
+        cartItems.addEventListener("click", (event) => {
     const productId = Number(event.target.dataset.id);
 
     if (event.target.classList.contains("increase-quantity")) {
@@ -124,3 +161,5 @@ document.querySelector("#cartItems").addEventListener("click", (event) => {
 
     renderCart();
 });
+document.querySelector("#categoryFilter")
+.addEventListener("change", filterProducts);
