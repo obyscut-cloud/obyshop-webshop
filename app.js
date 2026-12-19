@@ -5,8 +5,8 @@ let cart =[];
 let products = [];
 
 //fetch products from the API
-const getProducts = async () => {
-  try {
+    const getProducts = async () => {
+       try {
     const response = await fetch ("https://dummyjson.com/products");
     
     if(!response.ok) {
@@ -19,30 +19,7 @@ const getProducts = async () => {
   
 
 //Select all add-to- cart button
-  const addToCartButtons = document.querySelectorAll(".add-to-cart");
-    addToCartButtons.forEach((button) => {
-      button.addEventListener ("click", () => {
-         const productId = Number(button.dataset.id);
-         const selectedProduct = products.find((item) =>
-             item.id === productId);
-         if (!selectedProduct) {
-            return; // stop if the product cannot be found
-         }
-         const existingProduct = cart.find((item) => 
-            item.id === productId);
-         if (existingProduct) {
-            existingProduct.quantity++;
-         }else {
-// Add a new product to the cart
-                cart.push({
-                    ...selectedProduct,
-                    quantity: 1
-                });
-         }
-         renderCart();
-          console.log(cart);
-        });
-    });
+
 
   } catch (error) {
     console.log("Error:", error.message);
@@ -52,7 +29,7 @@ const getProducts = async () => {
 getProducts();
 
 // Get product categories
-const getCategories = () => {
+    const getCategories = () => {
     const categories = products.map((product) => product.category);
     const uniqueCategories = [...new Set(categories)];
     console.log(uniqueCategories);
@@ -66,7 +43,7 @@ const getCategories = () => {
 };
 
 //Display products on the page
-const renderProducts = (productsToRender) => {
+    const renderProducts = (productsToRender) => {
     const productList = document.querySelector("#productList");
     productList.innerHTML = "";
 
@@ -86,7 +63,7 @@ const renderProducts = (productsToRender) => {
 }
 
 //Filter products by category
-const filterProducts = () => {
+    const filterProducts = () => {
     const categoryFilter = document.querySelector("#categoryFilter");
     const selectedCategory = categoryFilter.value;
 
@@ -97,13 +74,30 @@ const filterProducts = () => {
             return product.category === selectedCategory;
         });
     }
+    //God the selected sorting option
+    const sortFilter = document.querySelector("#sortProducts");
+    const selectedSort = sortFilter.value;
 
-    renderProducts(filteredProducts);
+    // Make a copy before sorting
+    let sortedProducts = [...filteredProducts];
+
+    //sort products
+    if(selectedSort === "price-low") {
+        sortedProducts.sort((a, b) => a.price - b.price);
+    } else if (selectedSort ==="price-high") {
+        sortedProducts.sort((a, b) => b.price - a.price);
+    }else if (selectedSort ==="title-az") {
+        sortedProducts.sort((a, b) => a.title.localeCompare(b.title, "sv"));
+    }else if (selectedSort ==="title-za") {
+        sortedProducts.sort((a, b) => b.title.localeCompare(a.title, "sv"));
+    }
+
+    renderProducts(sortedProducts);
 
 };
 
 //Display products in the shopping cart
-const renderCart = () => {
+    const renderCart = () => {
     const cartItems = document.querySelector("#cartItems");
     const cartTotal = document.querySelector("#cartTotal");
     cartItems.innerHTML = "";
@@ -161,5 +155,33 @@ const renderCart = () => {
 
     renderCart();
 });
-document.querySelector("#categoryFilter")
-.addEventListener("change", filterProducts);
+    document.querySelector("#categoryFilter")
+    .addEventListener("change", filterProducts);
+    document.querySelector("#sortProducts")
+    .addEventListener("change", filterProducts);
+
+//handle add-to-cart button clicks
+    const productList = document.querySelector("#productList");
+      productList.addEventListener("click", (event) => {
+    if (event.target.classList.contains("add-to-cart")) {
+        const productId = Number(event.target.dataset.id);
+        const selectedProduct = products.find((item) =>
+          item.id === productId
+          );
+        if (!selectedProduct) {
+            return;
+        }
+        const existingProduct = cart.find((item) =>
+          item.id === productId
+          );
+        if (existingProduct) {
+            existingProduct.quantity++;
+        } else {
+            cart.push({
+                ...selectedProduct,
+                quantity:1
+            });
+        }
+        renderCart(); 
+    }
+});
