@@ -18,32 +18,6 @@ const getProducts = async () => {
     renderProducts(products);
   
 
-//Select all add-to- cart button
-  const addToCartButtons = document.querySelectorAll(".add-to-cart");
-    addToCartButtons.forEach((button) => {
-      button.addEventListener ("click", () => {
-         const productId = Number(button.dataset.id);
-         const selectedProduct = products.find((item) =>
-             item.id === productId);
-         if (!selectedProduct) {
-            return; // stop if the product cannot be found
-         }
-         const existingProduct = cart.find((item) => 
-            item.id === productId);
-         if (existingProduct) {
-            existingProduct.quantity++;
-         }else {
-// Add a new product to the cart
-                cart.push({
-                    ...selectedProduct,
-                    quantity: 1
-                });
-         }
-         renderCart();
-          console.log(cart);
-        });
-    });
-
   } catch (error) {
     console.log("Error:", error.message);
   }
@@ -84,8 +58,7 @@ const renderProducts = (productsToRender) => {
             `;
     });
 }
-
-//Filter products by category
+//Filter and sort products
 const filterProducts = () => {
     const categoryFilter = document.querySelector("#categoryFilter");
     const selectedCategory = categoryFilter.value;
@@ -97,10 +70,27 @@ const filterProducts = () => {
             return product.category === selectedCategory;
         });
     }
+   
+    // Get the selected sorting option
+    const sortFilter = document.querySelector("#sortProducts");
+    const selectedSort = sortFilter.value;
 
-    renderProducts(filteredProducts);
+    // Make a copy before sorting
+    let sortedProducts = [...filteredProducts];
 
+    if (selectedSort === "price-low") {
+        sortedProducts.sort((a, b) => a.price - b.price);
+    } else if (selectedSort === "price-high") {
+        sortedProducts.sort((a, b) => b.price - a.price);
+    } else if (selectedSort === "title-az") {
+        sortedProducts.sort((a, b) => a.title.localeCompare(b.title, "sv"));
+    } else if (selectedSort === "title-za") {
+        sortedProducts.sort((a, b) => b.title.localeCompare(a.title, "sv"));
+    }
+
+    renderProducts(sortedProducts);
 };
+
 
 //Display products in the shopping cart
 const renderCart = () => {
@@ -163,3 +153,42 @@ const renderCart = () => {
 });
 document.querySelector("#categoryFilter")
 .addEventListener("change", filterProducts);
+
+ document.querySelector("#sortProducts")
+.addEventListener("change", filterProducts);
+
+// Handle add-to-cart button clicks
+const productList = document.querySelector("#productList");
+productList.addEventListener("click", (event) => {
+    if (event.target.classList.contains("add-to-cart")) {
+        const productId = Number(event.target.dataset.id);
+        const selectedProduct = products.find((item) => item.id === productId);
+        if (!selectedProduct) {
+            return;
+        }
+        const existingProduct = cart.find((item) => item.id === productId);
+        if (existingProduct) {
+            existingProduct.quantity++;
+        } else {
+            cart.push({ ...selectedProduct, quantity: 1 });
+        }
+        renderCart();
+    }
+});
+
+const checkoutButton = document.querySelector("#checkoutButton");
+const checkoutMessage = document.querySelector("#checkoutMessage");
+  checkoutButton.addEventListener("click", () => {
+  if (cart.length === 0) {
+    checkoutMessage.textContent ="Din varukorg är tom!";
+    return;
+  }
+    checkoutMessage.textContent = "Tack för ditt köp!";
+// Clear the cart
+cart = [];
+renderCart();
+   
+    setTimeout(() =>{
+        checkoutMessage.textContent = "";
+    }, 3000);
+    });
