@@ -7,18 +7,31 @@ let products = [];
 //fetch products from the API
 const getProducts = async () => {
   try {
+    const loadingSpinner = document.querySelector("#loadingSpinner");
+    loadingSpinner.style.display = "block";
+    //delete later//
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+
     const response = await fetch ("https://dummyjson.com/products");
     
     if(!response.ok) {
         throw new Error("Kunde inte hämta produkter");
     }
     const data = await response.json();
+    loadingSpinner.style.display = "none";
+
     products = data.products;
     getCategories();
     renderProducts(products);
   
 
   } catch (error) {
+    loadingSpinner.style.display ="none";
+    
+    const errorMessage = document.querySelector("#errorMessage");
+    errorMessage.textContent = "Det gick inte att hämta produkterna. Försök igen senare.";
+    errorMessage.style.display = "block";
+
     console.log("Error:", error.message);
   }
     
@@ -115,6 +128,10 @@ const renderCart = () => {
                 <span>Antal: ${product.quantity}</span>
                 <button class="increase-quantity" data-id="${product.id}">+</button>
               </div>
+
+              <button class= "remove-product" data-id="${product.id}">
+                Ta bort
+              </button>
             </div>
           </div>`;
     });
@@ -127,29 +144,41 @@ const renderCart = () => {
     cartTotal.textContent = `${total.toFixed(2)} kr`;
 };
 
-// Handle quantity button clicks (outside renderCart, runs only once)
+// Handle quantity and remove button clicks
     const cartItems=document.querySelector("#cartItems")
         cartItems.addEventListener("click", (event) => {
     const productId = Number(event.target.dataset.id);
 
+// Increase product quantity
     if (event.target.classList.contains("increase-quantity")) {
         const product = cart.find((item) => item.id === productId);
+
         if (product) {
             product.quantity++;
         }
     }
 
+    //Decrease product quantity
     if (event.target.classList.contains("decrease-quantity")) {
         const product = cart.find((item) => item.id === productId);
+
         if (product) {
             product.quantity--;
+
             if (product.quantity === 0) {
                 cart = cart.filter((item) => item.id !== productId);
             }
         }
     }
+// Remove product completely
 
+     if (event.target.classList.contains("remove-product")) {
+        cart = cart.filter((item) => item.id !== productId);
+     }
+
+     //Update the shopping cart
     renderCart();
+
 });
 document.querySelector("#categoryFilter")
 .addEventListener("change", filterProducts);
@@ -173,6 +202,8 @@ productList.addEventListener("click", (event) => {
             cart.push({ ...selectedProduct, quantity: 1 });
         }
         renderCart();
+            checkoutMessage.textContent = "";
+
     }
 });
 
@@ -190,5 +221,5 @@ renderCart();
    
     setTimeout(() =>{
         checkoutMessage.textContent = "";
-    }, 3000);
+    }, 2000);
     });
