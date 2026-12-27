@@ -1,0 +1,68 @@
+# ObyShop – Webshop
+ObyShop is a modern and responsive webshop built with HTML, CSS and JavaScript.
+The webshop allows users to browse products, filter products by category, sort products by price or name, and add products to a shopping cart.
+Product information is retrieved dynamically from the DummyJSON Products API.
+The project was developed as part of the JavaScript course at Teknikhögskolan.
+
+## Features
+- Display products fetched from the DummyJSON API.
+- Filter products by category.
+- Sort products by price and name.
+- Add products to the shopping cart.
+- Increase and decrease product quantities.
+- Remove products from the shopping cart.
+- Calculate the total price automatically.
+- Display a checkout confirmation message.
+- Responsive design for desktop and mobile devices.
+- Loading indicator while products are being fetched.
+- Error message if products cannot be loaded.
+
+## Technologies Used
+- HTML5 – Used to structure the webshop.
+- CSS – Used for styling and responsive design.
+- JavaScript – Used for webshop functionality and DOM     manipulation.
+- DummyJSON Products API – Used to retrieve product data.
+- Git and GitHub – Used for version control and collaboration.
+- Visual Studio Code – Used as the code editor.
+
+## Installation and Setup
+1. Clone the repository:
+```bash
+   git clone https://github.com/obyscut-cloud/obyshop-webshop.git
+   ```
+2. Open the project folder in Visual Studio Code.
+3. Open index.html in your browser using Live Server.
+4. Make sure you have an internet connection so the webshop can fetch product data from the DummyJSON API.
+
+## API Integration
+The webshop uses the DummyJSON Products API to retrieve product information dynamically.
+
+JavaScript's fetch() method is used together with async/await to request product data.
+The application checks the response status and handles errors if the request fails.
+
+The retrieved products are displayed dynamically on the webpage.
+
+## Project Structure
+obyshop-webshop/
+│
+├── index.html       # Main HTML structure
+├── style.css        # Styling and responsive design
+├── app.js           # JavaScript functionality
+├── README.md        # Project documentation
+│
+└── images/          # Website images
+
+## JavaScript Functionality
+JavaScript is used to make the webshop interactive.
+
+- Products are fetched from the API and rendered dynamically.
+- Event listeners handle user interactions.
+- The shopping cart stores selected products and their quantities.
+- The reduce() method calculates the total cart price.
+- Filtering and sorting allow users to find products more easily.
+- Checkout displays a confirmation message and clears the cart.
+
+## Limitations
+- The checkout process is simulated.
+- No real payments are processed.
+- After checkout, a confirmation message is displayed and the shopping cart is cleared.
