@@ -120,6 +120,11 @@ const renderCart = () => {
     cart.forEach((product) => {
         cartItems.innerHTML += `
           <div class="cart-item">
+            <img 
+              class="cart-item-image"
+              src="${product.thumbnail}"
+              alt="${product.title}"
+             >
             <div class="cart-item-info">
               <h3>${product.title}</h3>
               <p class="cart-price">${product.price.toFixed(2)} kr</p>

@@ -39,6 +39,7 @@
         </div>
     </section>
     <!--Products section: displays products from the API-->
+    <div class="shop-layout">
     <section id="products" class="products-section">
 
     <!--Section heading-->
@@ -75,7 +76,9 @@
     <section id="cart" class="cart-section">
 
     <!--Cart heading-->
+    <div class="varukorg">
         <h2>🛒Din varukorg</h2>
+    </div>
 
     <!--Products added to the cart will appear here-->
         <div id="cartItems" class="cart-items">
@@ -90,7 +93,41 @@
     <!--Checkout button-->
         <button id="checkoutButton">Slutför köp</button>
         <p id="checkoutMessage"></p>
+
+    <!--Discount code-->
+        <div class="discount-box">
+          <input type="text" id="discountCode" placeholder="Rabattkod">
+          <button id="applyDiscount">Använd</button>
+        </div>
+
+    <!--Shopping Information-->
+    <div class="cart-benefits">
+        <div class="benefit-item">
+            <span>🚚</span>
+        <div>
+          <h4>Snabb leverans</h4>
+          <p>1-3 arbetsdagar</p>
+    </div>
+    </div>
+
+    <div class="benefit-item">
+        <span>🛡️</span>
+        <div>
+            <h4>Säkra betalningar</h4>
+            <p>Betala tryggt och enkelt</p>
+        </div>
+    </div>
+
+    <div class="benefit-item">
+        <span>📦</span>
+        <div>
+            <h4>Fraktfritt</h4>
+            <p>Vid köp över 599 kr</p>
+        </div>
+    </div>
+
     </section>
+     </div>
  
    
     <!-- Footer section-->
